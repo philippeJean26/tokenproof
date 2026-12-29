@@ -1,0 +1,14 @@
+{
+  "name": "tokenproof",
+  "version": "0.1.0",
+  "description": "Check design token references and color contrast before exporting CSS.",
+  "private": true,
+  "license": "MIT",
+  "main": "./src/index.js",
+  "bin": { "tokenproof": "./bin/tokenproof.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "audit:sample": "node bin/tokenproof.js examples/tokens.json --pairs examples/pairs.json"
+  }
+}
