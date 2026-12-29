@@ -1,0 +1,5 @@
+[
+  { "foreground": "text.body", "background": "palette.paper", "level": "AAA" },
+  { "foreground": "text.link", "background": "palette.paper" },
+  { "foreground": "palette.mist", "background": "palette.navy", "usage": "large" }
+]

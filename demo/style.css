@@ -1,0 +1,82 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #142652;
+  --blue: #314be7;
+  --wash: #edf3ff;
+  --muted: #495e80;
+  --green: #046353;
+  --rust: #9d3217;
+  --rule: #cdd8ea;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: var(--ink);
+}
+body { margin: 0 auto; width: min(90%, 72rem) }
+.skip { position: absolute; top: -8rem; background: white; padding: .75rem }
+.skip:focus { top: .5rem }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+header, .actions, .downloads, .wordmark, .pair-title {
+  display: flex; align-items: center; gap: .65rem; flex-wrap: wrap;
+}
+header, .actions, .pair-title { justify-content: space-between }
+header { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .9rem }
+.wordmark { font-size: 1.45rem; font-weight: 780; letter-spacing: -.05em; color: var(--ink) }
+h1,h2,h3,p { margin: 0 }
+h1 { margin-top: clamp(1.5rem, 4vw, 3rem); font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.12; letter-spacing: -.055em }
+.intro { margin: .6rem 0 2rem; font-size: 1.1rem }
+p,footer { color: var(--muted) }
+h2 { font-size: 1.45rem; letter-spacing: -.035em }
+h3 { font-size: 1rem }
+.workspace { display: grid; grid-template-columns: 45% 1fr; gap: 5%; align-items: start }
+.workspace > section { min-width: 0; overflow-wrap: anywhere }
+.editor { background: var(--wash); border-radius: 1rem; padding: clamp(1rem, 2vw, 1.65rem) }
+label,summary { font-weight: 650; font-size: .94rem }
+label { display: block; margin: 1rem 0 .5rem }
+label span { color: var(--muted); font-weight: 400 }
+textarea {
+  width: 100%; display: block; resize: vertical; padding: 1rem; color: var(--ink);
+  background: white; border: 1px solid #788baa; border-radius: .5rem;
+  font: .9rem/1.55 ui-monospace, "Liberation Mono", monospace; tab-size: 2;
+}
+textarea[aria-invalid=true] { border: 2px solid var(--rust) }
+summary { cursor: pointer; padding: .85rem 0 }
+.editor p, #export-note,footer { font-size: .9rem; margin-top: .7rem }
+button {
+  cursor: pointer; background: white; color: var(--blue); padding: .55rem .9rem;
+  font: inherit; font-weight: 650; border: 1px solid; border-radius: .5rem; min-height: 2.6rem;
+}
+button:enabled:hover { background: var(--wash); text-decoration: underline }
+button:disabled { cursor: default; color: #64738c; background: #f1f4fa; border-color: var(--rule) }
+.link { border: 0; background: transparent; font-size: .93rem; text-decoration: underline; text-underline-offset: .2em; padding: .35rem 0 }
+.primary { width: 100%; background: var(--blue); color: white; padding: .85rem; border: 0; margin-top: .5rem }
+.primary:enabled:hover { background: var(--ink) }
+#results { padding-top: .4rem }
+#status { margin: .45rem 0 1.15rem; font-weight: 550 }
+#findings:not(:empty) { padding: 1rem; background: #fff2ea; color: var(--rust); border-radius: .6rem; margin-bottom: 1rem }
+#findings > p { color: inherit; margin-top: .4rem }
+.pair { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1.2rem; padding: 1.15rem 0; border-top: 1px solid var(--rule) }
+.swatch {
+  align-self: stretch; min-height: 6.5rem; display: grid; place-items: center;
+  border: 1px solid #14265226; border-radius: .7rem; background: var(--wash);
+}
+.swatch svg { width: 65%; max-width: 5rem }
+.pair-title { font-size: 1.35rem; letter-spacing: -.035em }
+.badge { font: 700 .88rem/1.6 system-ui; letter-spacing: normal; padding: .1rem .65rem; border-radius: 2rem; color: var(--rust); background: #ffebdf }
+.pass { color: var(--green); background: #daf6ed }
+.pair h3 { margin: .25rem 0 }
+.pair p { font-size: .93rem }
+.pair .link { text-align: left }
+.downloads { border-top: 1px solid var(--rule); padding-top: 1.2rem }
+.downloads h3 { margin-right: auto }
+footer { border-top: 1px solid var(--rule); margin: 2.6rem 0 0; padding: 1.5rem 0 2rem }
+@media (max-width: 53rem) {
+  .workspace { grid-template-columns: 1fr; gap: 2rem }
+  .pair { grid-template-columns: 5rem 1fr; gap: .8rem }
+  textarea { font-size: 1rem }
+  #source { height: 15rem }
+}
+@media (max-width: 28rem) {
+  .downloads h3 { width: 100% }
+  .downloads button { padding-inline: .65rem }
+  .pair-title { gap: .35rem; font-size: 1.15rem }
+  .swatch { align-self: start }
+}

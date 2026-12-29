@@ -1,0 +1,14 @@
+{
+  "palette": {
+    "$type": "color",
+    "paper": { "$value": "#fff" },
+    "navy": { "$value": "#142652" },
+    "mist": { "$value": "#c4d9ff" }
+  },
+  "text": {
+    "body": { "$value": "{palette.ink}" },
+    "link": { "$value": "{palette.mist}" }
+  },
+  "a": { "$value": "{b}" },
+  "b": { "$value": "{a}" }
+}

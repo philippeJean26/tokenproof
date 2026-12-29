@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TokenProof · Design token audit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../src/index.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#results" class="skip">Skip to results</a>
+  <header>
+    <div class="wordmark">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="29" height="29" rx="8" fill="#314be7"/>
+        <rect x="10" y="10" width="29" height="29" rx="8" fill="#b2ccff"/>
+        <path fill="#142652" d="M10 18q0-8 8-8h12v12q0 8-8 8H10Z"/>
+        <path d="m15 20 4 4 7-8" fill="none" stroke="white" stroke-width="3"/>
+      </svg>
+      TokenProof
+    </div>
+    <span>v0.1 · Offline demo</span>
+  </header>
+  <main>
+    <h1>Design token audit</h1>
+    <p class="intro">Trace broken references and check text contrast before you ship CSS.</p>
+    <noscript>Enable JavaScript to run this local audit.</noscript>
+    <div class="workspace">
+      <section class="editor" aria-labelledby="input-heading">
+        <div class="actions">
+          <h2 id="input-heading">Source</h2>
+          <button id="reset" class="link">Reset example</button>
+        </div>
+        <label for="source">Tokens <span>· DTCG JSON</span></label>
+        <textarea id="source" spellcheck="false" autocapitalize="off" rows="15" aria-describedby="tip"></textarea>
+        <details id="pair-panel">
+          <summary>Contrast pairs</summary>
+          <label for="pairs">Pairs <span>· JSON array</span></label>
+          <textarea id="pairs" spellcheck="false" autocapitalize="off" rows="9"></textarea>
+          <p>Use token paths without braces. Choose AA or AAA and normal or large text.</p>
+        </details>
+        <button class="primary" id="run">Run audit</button>
+        <p id="tip">Paste your JSON or edit the example. Everything stays in this browser tab.</p>
+      </section>
+      <section id="results" tabindex="-1" aria-labelledby="output-heading">
+        <div class="actions">
+          <h2 id="output-heading">Results</h2>
+          <button id="undo" class="link" hidden>Undo change</button>
+        </div>
+        <p role="status" id="status"></p>
+        <div id="findings"></div>
+        <div id="checks"></div>
+        <div class="downloads">
+          <h3>Download</h3>
+          <button id="json">JSON</button>
+          <button id="html">HTML</button>
+          <button id="css" aria-describedby="export-note">CSS</button>
+        </div>
+        <p id="export-note"></p>
+      </section>
+    </div>
+  </main>
+  <footer>WCAG 2.2 text contrast · Ratios are truncated for display. Confirm text size and background in your interface.</footer>
+</body>
+</html>
